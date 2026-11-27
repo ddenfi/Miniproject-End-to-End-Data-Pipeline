@@ -1,0 +1,208 @@
+{
+  "info": {
+    "name": "Mini Project 2 - Data Pipeline API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "api_key",
+      "value": "ISI_DENGAN_INTERNAL_API_KEY_DARI_.env"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Search - default pagination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/articles/search",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "articles",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Search - source + date_from",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/articles/search?source=bbc&date_from=2026-11-10",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "articles",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "source",
+              "value": "bbc"
+            },
+            {
+              "key": "date_from",
+              "value": "2026-11-10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Search - page 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/articles/search?page=2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "articles",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Article stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/articles/stats",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "articles",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Department detail - Sales",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/attrition/department/Sales",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "attrition",
+            "department",
+            "Sales"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Risk profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/attrition/risk-profile?limit=20",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "attrition",
+            "risk-profile"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7a. Auth - tanpa API key (401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/articles/stats",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "articles",
+            "stats"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7b. Auth - dengan API key (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/articles/stats",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "articles",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

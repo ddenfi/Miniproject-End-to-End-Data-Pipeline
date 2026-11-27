@@ -1,0 +1,9 @@
+requests
+beautifulsoup4
+pandas
+sqlalchemy
+psycopg[binary]
+pydantic-settings
+lxmlfastapi
+uvicorn
+httpx
