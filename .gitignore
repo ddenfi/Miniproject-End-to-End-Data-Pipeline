@@ -6,3 +6,4 @@ __pycache__/
 # materi kursus
 *.docx
 *.pdf
+*.local.postman_collection.json
